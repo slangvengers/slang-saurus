@@ -109,17 +109,19 @@
             <!-- BAGIAN KIRI: Tombol Hamburger & Judul Web -->
             <div class="flex items-center space-x-2 sm:space-x-3 relative">
                 <!-- Tombol Menu Hamburger -->
-                <button onclick="toggleCategoryMenu()" class="p-2 rounded-lg hover:bg-[#25573f] transition focus:outline-none focus:ring-2 focus:ring-[#52b788]" title="Pilih Kategori">
+                <button onclick="toggleCategoryMenu()" class="p-2 rounded-lg hover:bg-[#25573f] transition focus:outline-none focus:ring-2 focus:ring-[#52b788]" title="Menu">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                 </button>
 
-                <!-- MENU DROPDOWN KATEGORI -->
-                <div id="categoryMenu" class="hidden absolute left-0 top-12 bg-white text-slate-800 shadow-xl rounded-2xl p-3 w-64 border border-emerald-100 z-50">
-                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Filter Kategori</div>
-                    <div id="dropdownCategoryList" class="flex flex-col space-y-1 max-h-60 overflow-y-auto custom-scroll">
-                        <!-- Tombol kategori akan di-generate otomatis di sini -->
+                <!-- MENU DROPDOWN UTAMA -->
+                <div id="categoryMenu" class="hidden absolute left-0 top-12 bg-white text-slate-800 shadow-xl rounded-2xl p-3 w-56 border border-emerald-100 z-50">
+                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Menu</div>
+                    <div class="flex flex-col space-y-1">
+                        <button id="nav-definisi" onclick="showPage('definisi')" class="text-left px-3 py-2 rounded-xl text-xs font-medium transition text-slate-700 hover:bg-emerald-50">💬 Definisi Slang</button>
+                        <button id="nav-kamus" onclick="showPage('kamus')" class="text-left px-3 py-2 rounded-xl text-xs font-medium transition bg-[#2d6a4f] text-white">📖 Kamus Slang</button>
+                        <button id="nav-video" onclick="openVideo()" class="text-left px-3 py-2 rounded-xl text-xs font-medium transition text-slate-700 hover:bg-emerald-50">🎬 Video Slang</button>
                     </div>
                 </div>
 
@@ -171,20 +173,20 @@
                 </div>
             </div>
 
-            <!-- BAGIAN KANAN: Tombol Kuis & Info -->
-            <div class="flex items-center space-x-2">
-                <button onclick="openQuiz()" class="quiz-btn-pulse text-xs bg-[#ffd166] hover:bg-[#ffc43d] text-[#1b4332] px-3 py-1.5 rounded-full font-bold transition shadow-sm" title="Main kuis slang">
+            <!-- BAGIAN KANAN: Kuis & Info -->
+            <div class="flex items-center space-x-1.5 sm:space-x-2">
+                <button onclick="openQuiz()" class="quiz-btn-pulse text-[11px] sm:text-xs bg-[#ffd166] hover:bg-[#ffc43d] text-[#1b4332] px-2.5 sm:px-3 py-1.5 rounded-full font-bold transition shadow-sm" title="Main kuis slang">
                     Kuis 🎯
                 </button>
-                <button onclick="openDevModal()" class="text-xs bg-[#25573f] hover:bg-[#1b4332] px-3 py-1.5 rounded-full font-medium transition border border-[#52b788]/30">
+                <button onclick="openDevModal()" class="text-[11px] sm:text-xs bg-[#25573f] hover:bg-[#1b4332] px-2.5 sm:px-3 py-1.5 rounded-full font-medium transition border border-[#52b788]/30">
                     Info Web 💡
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- KONTEN UTAMA -->
-    <main class="max-w-4xl w-full mx-auto px-4 py-6 flex-grow">
+    <!-- HALAMAN: KAMUS SLANG (menu utama) -->
+    <main id="pageKamus" class="max-w-4xl w-full mx-auto px-4 py-6 flex-grow">
 
         <!-- Slogan & Intro -->
         <div class="text-center mb-6">
@@ -192,11 +194,18 @@
             <p class="text-xs md:text-sm text-slate-600 mt-1">Your ultimate digital companion for modern English expressions.</p>
         </div>
 
-        <!-- SEARCH BAR -->
-        <div class="mb-6 relative max-w-xl mx-auto">
-            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">🔍</span>
-            <input type="text" id="searchInput" oninput="filterSlang()" placeholder="Cari kata slang atau artinya..."
-                class="w-full pl-10 pr-4 py-3 bg-white border border-[#52b788]/40 rounded-2xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#52b788] text-sm">
+        <!-- SEARCH + FILTER KATEGORI -->
+        <div class="mb-4 bg-white border border-[#52b788]/30 rounded-2xl shadow-sm p-3 flex flex-col md:flex-row gap-2">
+            <div class="relative flex-1">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">🔍</span>
+                <input type="text" id="searchInput" oninput="filterSlang()" placeholder="Cari kata slang atau artinya..."
+                    class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-[#52b788]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#52b788] text-sm">
+            </div>
+            <select id="categorySelect" onchange="filterByCategory(this.value)"
+                class="md:w-56 px-3 py-3 bg-slate-50 border border-[#52b788]/30 rounded-xl text-xs font-semibold text-[#1b4332] uppercase tracking-wide focus:outline-none focus:ring-2 focus:ring-[#52b788]">
+                <option value="Semua">Semua Kategori</option>
+            </select>
+            <button onclick="filterSlang()" class="bg-[#2d6a4f] hover:bg-[#25573f] text-white text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-xl transition shadow-md">Filter</button>
         </div>
 
         <!-- STATUS KATEGORI AKTIF -->
@@ -216,6 +225,36 @@
         <div id="emptyState" class="hidden text-center py-12">
             <span class="text-4xl dino-animated">🦕</span>
             <p class="text-sm text-slate-500 mt-2">Duh, kata slang yang kamu cari belum nemu nih di fosil kami!</p>
+        </div>
+    </main>
+
+    <!-- HALAMAN: DEFINISI SLANG -->
+    <main id="pageDefinisi" class="hidden max-w-4xl w-full mx-auto px-4 py-6 flex-grow">
+        <div class="text-center mb-6">
+            <h2 class="text-xl md:text-2xl font-bold text-[#1b4332]">Definisi Slang 💬</h2>
+            <p class="text-xs md:text-sm text-slate-600 mt-1">Kenalan dulu sama slang sebelum menyelam ke kamus!</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-5 space-y-3 text-sm text-slate-700 leading-relaxed">
+            <h3 class="font-bold text-[#1b4332]">Apa itu slang?</h3>
+            <p>Slang adalah <a href="https://en.wikipedia.org/wiki/Vocabulary" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">kosakata</a> (<a href="https://en.wikipedia.org/wiki/Words" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">kata</a>, <a href="https://en.wikipedia.org/wiki/Phrases" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">frasa</a>, dan <a href="https://en.wikipedia.org/wiki/Usage_(language)" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">penggunaan bahasa</a>) dari <a href="https://en.wikipedia.org/wiki/Informal_register" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">register informal</a>, umum dalam <a href="https://en.wikipedia.org/wiki/Colloquialism" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">percakapan sehari-hari</a> tetapi dihindari dalam tulisan dan ucapan formal. Istilah ini juga sering merujuk pada bahasa yang secara eksklusif digunakan oleh anggota <a href="https://en.wikipedia.org/wiki/In-group_and_out-group" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">kelompok</a> tertentu untuk membangun <a href="https://en.wikipedia.org/wiki/Group_identity" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">identitas kelompok</a>, mengecualikan orang luar, atau keduanya. Kata itu sendiri muncul pada abad ke-18 dan telah didefinisikan dalam berbagai cara sejak kemunculannya, tanpa penggunaan teknis tunggal dalam linguistik.</p>
+
+            <h3 class="font-bold text-[#1b4332] pt-2">Mendefinisikan bahasa gaul</h3>
+            <p>Para ahli bahasa tidak memiliki definisi yang sederhana dan jelas tentang bahasa gaul, tetapi sepakat bahwa bahasa gaul merupakan fenomena linguistik yang terus berubah dan hadir di setiap subkultur di seluruh dunia. Beberapa berpendapat bahwa bahasa gaul ada karena kita harus menemukan cara untuk mendefinisikan pengalaman baru yang muncul seiring waktu dan modernitas. Namun, dalam upaya untuk mengatasi kurangnya definisi yang jelas, Bethany K. Dumas dan Jonathan Lighter berpendapat bahwa suatu ungkapan harus dianggap sebagai "bahasa gaul sejati" jika memenuhi setidaknya dua dari kriteria berikut:</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+                <li>Hal itu menurunkan, meskipun hanya sementara, "martabat pidato atau tulisan formal atau serius"; dengan kata lain, kemungkinan besar akan dianggap dalam konteks tersebut sebagai "penyalahgunaan register yang mencolok".</li>
+                <li>Penggunaan istilah ini menyiratkan bahwa pengguna familiar dengan apa pun yang dirujuk, atau dengan sekelompok orang yang familiar dengan hal tersebut dan menggunakan istilah tersebut.</li>
+                <li>Itu adalah istilah tabu dalam percakapan sehari-hari dengan orang-orang yang memiliki status sosial lebih tinggi atau tanggung jawab lebih besar.</li>
+                <li>Ini menggantikan "sinonim konvensional yang sudah dikenal." Hal ini dilakukan terutama untuk menghindari ketidaknyamanan yang disebabkan oleh sinonim konvensional atau ketidaknyamanan atau gangguan yang disebabkan oleh keharusan untuk menjelaskan lebih lanjut.</li>
+            </ul>
+            <p>Michael Adams menyatakan bahwa "[Bahasa gaul] adalah bahasa liminal … seringkali mustahil untuk mengetahui, bahkan dalam konteksnya, kepentingan dan motif apa yang dilayaninya… bahasa gaul berada di ambang batas." Kamus bahasa gaul, yang mengumpulkan ribuan entri bahasa gaul, menawarkan jendela empiris yang luas ke dalam kekuatan pendorong di balik bahasa gaul.</p>
+            <p>Meskipun banyak bentuk leksikon dapat dianggap sebagai register rendah atau "di bawah standar", bahasa gaul tetap berbeda dari istilah percakapan dan jargon karena konteks sosialnya yang spesifik. Meskipun dianggap tidak pantas dalam penggunaan formal, istilah percakapan biasanya dianggap dapat diterima dalam percakapan di berbagai konteks, sedangkan bahasa gaul cenderung dianggap tidak pantas dalam banyak situasi komunikasi umum. Jargon mengacu pada bahasa yang digunakan oleh personel di bidang tertentu atau bahasa yang digunakan untuk mewakili istilah-istilah spesifik dalam suatu bidang kepada mereka yang memiliki minat khusus. Meskipun jargon dan bahasa gaul sama-sama dapat digunakan untuk mengecualikan anggota non-kelompok dari percakapan, bahasa gaul cenderung menekankan pemahaman sosial dan kontekstual sedangkan tujuan utama jargon adalah untuk mengoptimalkan komunikasi menggunakan istilah yang menyiratkan pemahaman teknis.</p>
+            <p>Meskipun bahasa sehari-hari dan jargon mungkin tampak seperti bahasa gaul karena merujuk pada kelompok tertentu, keduanya tidak selalu sesuai dengan definisi yang sama karena keduanya tidak mewakili upaya khusus untuk menggantikan leksikon umum dari bahasa standar. Bahasa sehari-hari dianggap lebih dapat diterima dan lebih diharapkan dalam penggunaan standar daripada bahasa gaul, dan jargon sering kali dibuat untuk membicarakan aspek-aspek bidang tertentu yang tidak tercakup dalam leksikon umum. Namun, perbedaan ini tidak diterapkan secara konsisten oleh para ahli bahasa; istilah "bahasa gaul" dan "jargon" terkadang diperlakukan sebagai sinonim, dan cakupan "jargon" terkadang diperluas untuk berarti semua bentuk bahasa yang dibatasi secara sosial.</p>
+            <p>Seringkali sulit untuk membedakan bahasa gaul dari bahasa percakapan dan bahkan leksikon tingkat tinggi, karena istilah gaul yang tidak hilang dari penggunaan umumnya diterima ke dalam kosakata umum seiring waktu. Kata-kata seperti "spurious" dan "strenuous" dulunya dianggap sebagai bahasa gaul, tetapi sekarang dianggap sebagai kata umum, bahkan kata tingkat tinggi. Beberapa literatur tentang bahasa gaul bahkan mengatakan bahwa penerimaan istilah gaul oleh masyarakat umum menghilangkan statusnya sebagai bahasa gaul sejati karena kemudian diterima oleh media dan dengan demikian bukan lagi bahasa khusus kelompok tertentu. Misalnya, musik Amerika kulit hitam sering menggunakan bahasa gaul AAVE, dan banyak istilah yang sering digunakan kemudian diadopsi oleh bahasa Inggris vernakular dalam konteks yang lebih luas. Beberapa mengatakan bahwa bahasa gaul adalah apa pun yang tidak dapat diterima dalam tulisan akademis atau hukum, tetapi ini gagal membedakan bahasa gaul dari bahasa yang hanya informal. Yang lain mengatakan bahwa suatu kata hanya dianggap bahasa gaul sampai dimasukkan ke dalam Kamus Bahasa Inggris Oxford, pada saat itulah statusnya berubah.</p>
+
+            <h3 class="font-bold text-[#1b4332] pt-2">Apa arti label "Rude"?</h3>
+            <p>Label merah <span class="bg-[#e63946] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Rude</span> menandai <strong>slang kasar atau sensitif</strong> yang sebaiknya <strong>tidak dipakai sembarangan</strong>.</p>
+
+            <p class="pt-3 mt-2 border-t border-slate-100 text-[11px] text-slate-500">Sumber definisi: <a href="https://en.wikipedia.org/wiki/Slang" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">Wikipedia &ndash; Slang</a>.</p>
         </div>
     </main>
 
@@ -267,6 +306,16 @@
         </div>
     </div>
 
+    <!-- MODAL VIDEO SLANG -->
+    <div id="videoModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div id="videoBox" class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto custom-scroll">
+            <button onclick="closeVideo()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg font-bold" aria-label="Tutup">✕</button>
+            <h3 class="text-base font-bold text-[#1b4332] mb-3 pr-8">Video Slang 🎬</h3>
+            <div id="videoPlayer" class="hidden mb-4"></div>
+            <div id="videoList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+    </div>
+
     <!-- MODAL INFO WEB & DEVELOPER -->
     <div id="devModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scroll">
@@ -304,6 +353,11 @@
                             </div>
                             <p class="text-[11px] leading-relaxed">Yona Yolanda Yoseph adalah seorang perempuan yang punya kecintaan mendalam terhadap seni, terutama seni tari dan kekayaan cerita budaya adat Indonesia. Baginya, menari bukan cuma sekadar hobi atau olah tubuh, melainkan cara untuk berekspresi dan merayakan identitas budaya. Dedikasinya di dunia tari bahkan membawanya menjadi seorang coach tari Dayak di ISI Yogyakarta.</p>
                             <p class="text-[11px] leading-relaxed">Di luar aktivitas menarinya, mahasiswa Universitas Sanata Dharma ini juga sosok yang kreatif dan dinamis. Ia aktif membuat konten jualan, suka mengeksplorasi penampilan unik lewat hobi cosplay, dan tetap tampil energik di lapangan lewat hobinya bermain basket. Perpaduan antara seni tradisi, pop kultur modern, dan semangat berolahraga membuat kesehariannya selalu penuh warna.</p>
+                            <div>
+                                <a href="https://www.instagram.com/yylnday0_" target="_blank" rel="noopener" class="inline-flex items-center space-x-1 bg-[#2d6a4f] hover:bg-[#25573f] text-white text-[11px] px-3 py-1.5 rounded-lg font-medium transition">
+                                    <span>📸 Instagram @yylnday0_</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
@@ -318,6 +372,11 @@
                                 <img src="https://raw.githubusercontent.com/slangvengers/slang-saurus/main/Wiku_Profile.jpeg" alt="Wiku" class="w-28 h-28 object-cover rounded-xl shadow-md border-2 border-emerald-200">
                             </div>
                             <p class="text-[11px] leading-relaxed">Wiku Waskita Wirasetya adalah mahasiswa program studi pendidikan bahasa inggris Universitas Sanata Dharma. Ia adalah mahasiswa yang aktif, terutama dalam kegiatan organisasi dan kepanitiaan prodi. Wiku memiliki ketertarikan dalam dunia edukasi dan kemampuan dalam public speaking terutama bahasa Inggris. Di tengah kesibukan kuliah, dia saat ini juga aktif mengajar bimbel di SMA Santa Maria Yogyakarta dan menjadi tutor untuk mahasiswa tahun pertama.</p>
+                            <div>
+                                <a href="https://www.instagram.com/wikuwaskitaa" target="_blank" rel="noopener" class="inline-flex items-center space-x-1 bg-[#2d6a4f] hover:bg-[#25573f] text-white text-[11px] px-3 py-1.5 rounded-lg font-medium transition">
+                                    <span>📸 Instagram @wikuwaskitaa</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
@@ -382,9 +441,23 @@
             }
         }
 
-        // Toggle Menu Hamburger Kategori
+        // Toggle Menu Hamburger
         function toggleCategoryMenu() {
             document.getElementById('categoryMenu').classList.toggle('hidden');
+        }
+
+        // Pindah halaman: Kamus Slang <-> Definisi Slang
+        function showPage(page) {
+            document.getElementById('pageKamus').classList.toggle('hidden', page !== 'kamus');
+            document.getElementById('pageDefinisi').classList.toggle('hidden', page !== 'definisi');
+            document.getElementById('categoryMenu').classList.add('hidden');
+            const on = ['bg-[#2d6a4f]', 'text-white'], off = ['text-slate-700', 'hover:bg-emerald-50'];
+            ['kamus', 'definisi'].forEach(p => {
+                const b = document.getElementById('nav-' + p);
+                b.classList.remove(...on, ...off);
+                b.classList.add(...(p === page ? on : off));
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // Tutup menu kalau klik di luar area menu
@@ -398,7 +471,7 @@
 
         // Tutup modal dengan tombol Esc
         window.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') { closeModal(); closeDevModal(); closeQuiz(); }
+            if (e.key === 'Escape') { closeModal(); closeDevModal(); closeQuiz(); closeVideo(); }
         });
 
         async function fetchSlangData() {
@@ -415,29 +488,18 @@
             }
         }
 
-        // Generate Menu Dropdown Kategori secara Dinamis dari Sheet
+        // Isi dropdown filter kategori (di samping kolom pencarian) secara dinamis dari Sheet
         function generateCategoryDropdown(data) {
-            const dropdownList = document.getElementById('dropdownCategoryList');
-            const categories = ['Semua', ...new Set(data.map(item => item.Category || item.category || item.Kategori || item.kategori || 'General'))];
-
-            dropdownList.innerHTML = '';
-
-            categories.forEach(cat => {
-                const btn = document.createElement('button');
-                btn.className = `text-left px-3 py-2 rounded-xl text-xs font-medium transition ${currentCategory === cat ? 'bg-[#2d6a4f] text-white font-semibold' : 'text-slate-700 hover:bg-emerald-50'}`;
-                btn.innerText = cat;
-                btn.onclick = () => {
-                    filterByCategory(cat);
-                    document.getElementById('categoryMenu').classList.add('hidden');
-                };
-                dropdownList.appendChild(btn);
-            });
+            const sel = document.getElementById('categorySelect');
+            const cats = [...new Set(data.map(i => (i.Category || i.category || i.Kategori || i.kategori || 'General').trim()))];
+            sel.innerHTML = '<option value="Semua">Semua Kategori</option>' +
+                cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+            sel.value = currentCategory;
         }
 
         function filterByCategory(category) {
             currentCategory = category;
-            document.getElementById('activeCategoryLabel').innerText = `Kategori: ${category}`;
-            generateCategoryDropdown(allSlangs);
+            document.getElementById('activeCategoryLabel').innerText = `Kategori: ${category === 'Semua' ? 'Semua Kata' : category}`;
             filterSlang();
         }
 
@@ -542,6 +604,64 @@
         function closeDevModal() {
             document.getElementById('devModal').classList.add('hidden');
             document.getElementById('devModal').classList.remove('flex');
+        }
+
+        /* =====================================================
+           FITUR VIDEO SLANG
+           Daftar video YouTube pilihan Slangvengers. Ganti 'title' dengan judul asli video kalau mau.
+           Format link bebas: youtube.com/watch?v=..., youtu.be/..., atau shorts/...
+           ===================================================== */
+        const VIDEOS = [
+            { title: 'Video Slang 1', url: 'https://youtu.be/JSFMZo4mRIo' },
+            { title: 'Video Slang 2', url: 'https://youtu.be/xvf23ZCPgFQ' },
+            { title: 'Video Slang 3', url: 'https://youtu.be/jdNGn57MPrY' },
+            { title: 'Video Slang 4', url: 'https://youtu.be/9Z8JqutRWrs' },
+            { title: 'Video Slang 5', url: 'https://youtu.be/T16ExXCzlc0' },
+            { title: 'Video Slang 6', url: 'https://youtu.be/vXgG709NQTU' },
+            { title: 'Video Slang 7', url: 'https://youtu.be/AJdEpN82y0E' },
+            { title: 'Video Slang 8', url: 'https://youtu.be/NS1Q9w-lTzs' },
+            { title: 'Video Slang 9', url: 'https://youtu.be/8HuQo5xKSZI' },
+            { title: 'Video Slang 10', url: 'https://youtu.be/tfQWOAe8Efw' }
+        ];
+
+        function ytId(url) {
+            const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+            return m ? m[1] : '';
+        }
+
+        function openVideo() {
+            document.getElementById('categoryMenu').classList.add('hidden');
+            const list = document.getElementById('videoList');
+            list.innerHTML = VIDEOS.map((v, i) => `
+                <button onclick="playVideo(${i})" class="text-left bg-white border border-emerald-100 hover:border-[#52b788] hover:shadow-md rounded-xl overflow-hidden transition">
+                    <div class="relative">
+                        <img src="https://img.youtube.com/vi/${ytId(v.url)}/mqdefault.jpg" alt="" class="w-full aspect-video object-cover">
+                        <span class="absolute inset-0 flex items-center justify-center text-3xl text-white drop-shadow">▶</span>
+                    </div>
+                    <p class="p-2.5 text-xs font-semibold text-[#1b4332]">${esc(v.title)}</p>
+                </button>`).join('');
+            const m = document.getElementById('videoModal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function playVideo(i) {
+            const v = VIDEOS[i];
+            const p = document.getElementById('videoPlayer');
+            p.innerHTML = `
+                <div class="aspect-video w-full rounded-xl overflow-hidden bg-black">
+                    <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}?autoplay=1&rel=0"
+                        title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                </div>
+                <p class="mt-2 text-sm font-semibold text-[#1b4332]">${esc(v.title)}</p>`;
+            p.classList.remove('hidden');
+            document.getElementById('videoBox').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeVideo() {
+            const m = document.getElementById('videoModal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            const p = document.getElementById('videoPlayer');
+            p.innerHTML = ''; p.classList.add('hidden'); // menghentikan video saat ditutup
         }
 
         /* =====================================================
