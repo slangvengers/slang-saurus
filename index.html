@@ -121,7 +121,7 @@
                     <div class="flex flex-col space-y-1">
                         <button id="nav-definisi" onclick="showPage('definisi')" class="text-left px-3 py-2 rounded-xl text-xs font-medium transition text-slate-700 hover:bg-emerald-50">💬 Definisi Slang</button>
                         <button id="nav-kamus" onclick="showPage('kamus')" class="text-left px-3 py-2 rounded-xl text-xs font-medium transition bg-[#2d6a4f] text-white">📖 Kamus Slang</button>
-                        <button id="nav-video" onclick="openVideo()" class="text-left px-3 py-2 rounded-xl text-xs font-medium transition text-slate-700 hover:bg-emerald-50">🎬 Video Slang</button>
+                        <button id="nav-video" onclick="showPage('video')" class="text-left px-3 py-2 rounded-xl text-xs font-medium transition text-slate-700 hover:bg-emerald-50">🎬 Video Slang</button>
                     </div>
                 </div>
 
@@ -236,26 +236,126 @@
         </div>
         <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-5 space-y-3 text-sm text-slate-700 leading-relaxed">
             <h3 class="font-bold text-[#1b4332]">Apa itu slang?</h3>
-            <p>Slang adalah <a href="https://en.wikipedia.org/wiki/Vocabulary" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">kosakata</a> (<a href="https://en.wikipedia.org/wiki/Words" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">kata</a>, <a href="https://en.wikipedia.org/wiki/Phrases" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">frasa</a>, dan <a href="https://en.wikipedia.org/wiki/Usage_(language)" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">penggunaan bahasa</a>) dari <a href="https://en.wikipedia.org/wiki/Informal_register" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">register informal</a>, umum dalam <a href="https://en.wikipedia.org/wiki/Colloquialism" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">percakapan sehari-hari</a> tetapi dihindari dalam tulisan dan ucapan formal. Istilah ini juga sering merujuk pada bahasa yang secara eksklusif digunakan oleh anggota <a href="https://en.wikipedia.org/wiki/In-group_and_out-group" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">kelompok</a> tertentu untuk membangun <a href="https://en.wikipedia.org/wiki/Group_identity" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">identitas kelompok</a>, mengecualikan orang luar, atau keduanya. Kata itu sendiri muncul pada abad ke-18 dan telah didefinisikan dalam berbagai cara sejak kemunculannya, tanpa penggunaan teknis tunggal dalam linguistik.</p>
+            <p>Slang adalah ragam bahasa tidak baku atau bahasa gaul yang lahir dari kreativitas kelompok sosial tertentu, seperti anak muda, komunitas hobi, atau warganet. Berbeda dengan bahasa sehari-hari yang sifatnya umum, slang sering kali mengambil kata yang sudah ada lalu memberinya makna baru, memelesetkan bunyinya, atau menciptakan singkatan dan istilah baru yang awalnya hanya dipahami oleh kelompok tersebut. Contohnya mudah kita temui setiap hari, mulai dari baper dan garing hingga istilah serapan seperti ghosting atau FOMO. Sifatnya pun sangat dinamis: sebuah kata slang bisa mendadak viral hari ini, lalu terdengar ketinggalan zaman beberapa tahun kemudian.</p>
+            <p>Slang paling pas digunakan dalam situasi yang santai, akrab, dan tidak resmi, misalnya saat mengobrol dengan teman dekat, bercanda di grup chat, atau menulis takarir (caption) di media sosial. Di momen-momen seperti ini, slang berfungsi sebagai perekat sosial yang membuat obrolan terasa lebih hidup, ekspresif, dan menunjukkan kedekatan dengan lawan bicara. Dalam batas tertentu, slang juga kadang dipakai di lingkungan kerja yang kasual bersama rekan satu tim yang sudah akrab untuk mencairkan suasana agar komunikasi tidak terasa terlalu kaku.</p>
+            <p>Sebaliknya, penting untuk tahu kapan harus mengerem penggunaan slang. Di situasi formal atau profesional&mdash;seperti saat menulis email lamaran kerja, menyusun karya ilmiah, presentasi di depan klien, atau berbicara dengan orang yang belum akrab&mdash;bahasa yang rapi dan sesuai kaidah tetap menjadi pilihan paling aman. Selain bisa terkesan kurang sopan, memakai slang di luar lingkarannya berisiko menimbulkan salah paham karena tidak semua orang mengikuti tren bahasa yang sama. Jadi, kuncinya ada pada kepekaan membaca suasana dan memahami siapa lawan bicara kita.</p>
 
-            <h3 class="font-bold text-[#1b4332] pt-2">Mendefinisikan bahasa gaul</h3>
-            <p>Para ahli bahasa tidak memiliki definisi yang sederhana dan jelas tentang bahasa gaul, tetapi sepakat bahwa bahasa gaul merupakan fenomena linguistik yang terus berubah dan hadir di setiap subkultur di seluruh dunia. Beberapa berpendapat bahwa bahasa gaul ada karena kita harus menemukan cara untuk mendefinisikan pengalaman baru yang muncul seiring waktu dan modernitas. Namun, dalam upaya untuk mengatasi kurangnya definisi yang jelas, Bethany K. Dumas dan Jonathan Lighter berpendapat bahwa suatu ungkapan harus dianggap sebagai "bahasa gaul sejati" jika memenuhi setidaknya dua dari kriteria berikut:</p>
-            <ul class="list-disc pl-5 space-y-1.5">
-                <li>Hal itu menurunkan, meskipun hanya sementara, "martabat pidato atau tulisan formal atau serius"; dengan kata lain, kemungkinan besar akan dianggap dalam konteks tersebut sebagai "penyalahgunaan register yang mencolok".</li>
-                <li>Penggunaan istilah ini menyiratkan bahwa pengguna familiar dengan apa pun yang dirujuk, atau dengan sekelompok orang yang familiar dengan hal tersebut dan menggunakan istilah tersebut.</li>
-                <li>Itu adalah istilah tabu dalam percakapan sehari-hari dengan orang-orang yang memiliki status sosial lebih tinggi atau tanggung jawab lebih besar.</li>
-                <li>Ini menggantikan "sinonim konvensional yang sudah dikenal." Hal ini dilakukan terutama untuk menghindari ketidaknyamanan yang disebabkan oleh sinonim konvensional atau ketidaknyamanan atau gangguan yang disebabkan oleh keharusan untuk menjelaskan lebih lanjut.</li>
-            </ul>
-            <p>Michael Adams menyatakan bahwa "[Bahasa gaul] adalah bahasa liminal … seringkali mustahil untuk mengetahui, bahkan dalam konteksnya, kepentingan dan motif apa yang dilayaninya… bahasa gaul berada di ambang batas." Kamus bahasa gaul, yang mengumpulkan ribuan entri bahasa gaul, menawarkan jendela empiris yang luas ke dalam kekuatan pendorong di balik bahasa gaul.</p>
-            <p>Meskipun banyak bentuk leksikon dapat dianggap sebagai register rendah atau "di bawah standar", bahasa gaul tetap berbeda dari istilah percakapan dan jargon karena konteks sosialnya yang spesifik. Meskipun dianggap tidak pantas dalam penggunaan formal, istilah percakapan biasanya dianggap dapat diterima dalam percakapan di berbagai konteks, sedangkan bahasa gaul cenderung dianggap tidak pantas dalam banyak situasi komunikasi umum. Jargon mengacu pada bahasa yang digunakan oleh personel di bidang tertentu atau bahasa yang digunakan untuk mewakili istilah-istilah spesifik dalam suatu bidang kepada mereka yang memiliki minat khusus. Meskipun jargon dan bahasa gaul sama-sama dapat digunakan untuk mengecualikan anggota non-kelompok dari percakapan, bahasa gaul cenderung menekankan pemahaman sosial dan kontekstual sedangkan tujuan utama jargon adalah untuk mengoptimalkan komunikasi menggunakan istilah yang menyiratkan pemahaman teknis.</p>
-            <p>Meskipun bahasa sehari-hari dan jargon mungkin tampak seperti bahasa gaul karena merujuk pada kelompok tertentu, keduanya tidak selalu sesuai dengan definisi yang sama karena keduanya tidak mewakili upaya khusus untuk menggantikan leksikon umum dari bahasa standar. Bahasa sehari-hari dianggap lebih dapat diterima dan lebih diharapkan dalam penggunaan standar daripada bahasa gaul, dan jargon sering kali dibuat untuk membicarakan aspek-aspek bidang tertentu yang tidak tercakup dalam leksikon umum. Namun, perbedaan ini tidak diterapkan secara konsisten oleh para ahli bahasa; istilah "bahasa gaul" dan "jargon" terkadang diperlakukan sebagai sinonim, dan cakupan "jargon" terkadang diperluas untuk berarti semua bentuk bahasa yang dibatasi secara sosial.</p>
-            <p>Seringkali sulit untuk membedakan bahasa gaul dari bahasa percakapan dan bahkan leksikon tingkat tinggi, karena istilah gaul yang tidak hilang dari penggunaan umumnya diterima ke dalam kosakata umum seiring waktu. Kata-kata seperti "spurious" dan "strenuous" dulunya dianggap sebagai bahasa gaul, tetapi sekarang dianggap sebagai kata umum, bahkan kata tingkat tinggi. Beberapa literatur tentang bahasa gaul bahkan mengatakan bahwa penerimaan istilah gaul oleh masyarakat umum menghilangkan statusnya sebagai bahasa gaul sejati karena kemudian diterima oleh media dan dengan demikian bukan lagi bahasa khusus kelompok tertentu. Misalnya, musik Amerika kulit hitam sering menggunakan bahasa gaul AAVE, dan banyak istilah yang sering digunakan kemudian diadopsi oleh bahasa Inggris vernakular dalam konteks yang lebih luas. Beberapa mengatakan bahwa bahasa gaul adalah apa pun yang tidak dapat diterima dalam tulisan akademis atau hukum, tetapi ini gagal membedakan bahasa gaul dari bahasa yang hanya informal. Yang lain mengatakan bahwa suatu kata hanya dianggap bahasa gaul sampai dimasukkan ke dalam Kamus Bahasa Inggris Oxford, pada saat itulah statusnya berubah.</p>
+            <h3 class="font-bold text-[#1b4332] pt-3">Kategori Slang</h3>
+            <p class="text-xs text-slate-500">Ketuk nama kategori untuk langsung melihat kata-kata di dalamnya.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Modern Gen Z &amp; Social Media Slang" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Modern Gen Z &amp; Social Media Slang <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Istilah gaul modern yang populer di kalangan Gen Z dan media sosial, seperti eat/ate atau no cap.</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat ngobrol santai dengan teman sebaya, membalas komentar, atau membuat takarir (caption) dan konten di media sosial.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Social &amp; Relationship Slang" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Social &amp; Relationship Slang <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Istilah yang membahas dinamika pertemanan, percintaan, atau hubungan sosial (misalnya ghosting atau situationship).</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat bercerita atau curhat soal pertemanan dan percintaan, terutama dengan teman dekat atau di media sosial.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Casual Slang Expressions" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Casual Slang Expressions <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Ungkapan santai yang sering dipakai dalam obrolan sehari-hari untuk menanggapi sesuatu secara ringan.</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai dalam obrolan langsung atau chat santai untuk merespons sesuatu dengan ringan, bukan di situasi formal.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Emotional Reactions &amp; Feelings (Acronyms)" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Emotional Reactions &amp; Feelings (Acronyms) <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Singkatan untuk mengungkapkan perasaan atau reaksi emosional dalam pesan teks (misalnya OMG atau SMH).</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat chatting atau berkomentar online untuk menunjukkan reaksi spontan seperti kaget, kesal, atau kecewa secara singkat.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Opinions &amp; Arguments (Acronyms)" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Opinions &amp; Arguments (Acronyms) <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Singkatan untuk menyampaikan pendapat, persetujuan, atau argumen dalam diskusi (misalnya IMO atau TBH).</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat berdiskusi di chat, forum, atau kolom komentar untuk menyisipkan pendapat atau persetujuan dengan ringkas.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Time, Place, &amp; Circumstances (Acronyms)" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Time, Place, &amp; Circumstances (Acronyms) <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Singkatan yang merujuk pada waktu, lokasi, atau situasi tertentu (misalnya ASAP, BRB, atau IRL).</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat memberi kabar singkat lewat chat, misalnya soal tenggat, keberadaan, atau menunda balasan sebentar.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Corporate &amp; Professional (Acronyms)" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Corporate &amp; Professional (Acronyms) <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Singkatan yang umum dipakai di dunia kerja atau komunikasi kantor (misalnya FYI, EOD, atau OOO).</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai di email, pesan kerja, atau rapat bersama rekan kerja, terutama di lingkungan profesional berbahasa Inggris.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Website &amp; Internet Forum (Acronyms)" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Website &amp; Internet Forum (Acronyms) <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Singkatan khas komunitas daring, forum internet, atau kolom komentar (misalnya OP, AMA, atau TL;DR).</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat membaca atau menulis di forum, situs diskusi, dan kolom komentar.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Reactions &amp; Chat Habits (Acronyms)" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Reactions &amp; Chat Habits (Acronyms) <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Singkatan yang menggambarkan kebiasaan membalas pesan atau reaksi cepat saat chatting (misalnya LOL atau LMAO).</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat chatting untuk membalas cepat atau menunjukkan reaksi, misalnya ketika menganggap sesuatu lucu.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Reactions &amp; Data Habits (Acronyms)" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Reactions &amp; Data Habits (Acronyms) <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Singkatan terkait reaksi dan kebiasaan digital.</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai dalam percakapan digital sehari-hari, terutama saat chat dan berkomentar online.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Reactions &amp; Chat Habits" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Reactions &amp; Chat Habits (Secara Umum) <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Istilah reaksi dan kebiasaan mengobrol secara umum, termasuk yang tidak berbentuk singkatan.</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai dalam obrolan santai, baik lisan maupun chat, untuk bereaksi atau menanggapi lawan bicara.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="US" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">US <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Istilah slang yang khas atau populer digunakan di Amerika Serikat.</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat berinteraksi dengan penutur bahasa Inggris Amerika, menonton film atau serial AS, atau ingin memahami percakapan khas Amerika.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="UK" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">UK <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Istilah slang yang berasal dari Inggris Raya.</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat berinteraksi dengan penutur bahasa Inggris Britania, menonton tayangan Inggris, atau ingin memahami percakapan khas Inggris.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Australia" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Australia <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Istilah slang yang umum digunakan oleh masyarakat Australia.</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat berbincang dengan orang Australia, menonton tayangan Australia, atau ingin memahami logat dan ungkapan khas mereka.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Informal Youth" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Informal Youth <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Bahasa gaul tidak resmi yang sering dipakai kalangan remaja atau anak muda secara luas.</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai di antara teman sebaya atau anak muda dalam situasi tidak resmi.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Physical Appearance Slang" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Physical Appearance Slang <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Istilah slang untuk mendeskripsikan atau mengomentari penampilan fisik seseorang.</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat memberi komentar atau pujian santai tentang penampilan; gunakan dengan hati-hati karena bisa menyinggung orang yang belum akrab.</span>
+                </button>
+                <button onclick="goToCategory(this.dataset.cat)" data-cat="Personality &amp; Behavior Slang" class="text-left bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-100 hover:border-[#52b788] rounded-xl p-3.5 transition">
+                    <span class="block font-bold text-[#1b4332] text-sm">Personality &amp; Behavior Slang <span class="text-[#2d6a4f] font-medium text-xs">&rarr;</span></span>
+                    <span class="block text-xs text-slate-600 mt-1">Istilah slang yang menggambarkan sifat, karakter, atau perilaku seseorang.</span>
+                    <span class="block text-xs text-slate-600 mt-1.5"><strong class="text-[#2d6a4f]">Kapan dipakai:</strong> Dipakai saat menggambarkan sifat atau tingkah orang dalam obrolan santai; hati-hati jika bernada mengejek.</span>
+                </button>
+            </div>
 
-            <h3 class="font-bold text-[#1b4332] pt-2">Apa arti label "Rude"?</h3>
+            <h3 class="font-bold text-[#1b4332] pt-3">Apa arti label "Rude"?</h3>
             <p>Label merah <span class="bg-[#e63946] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Rude</span> menandai <strong>slang kasar atau sensitif</strong> yang sebaiknya <strong>tidak dipakai sembarangan</strong>.</p>
-
-            <p class="pt-3 mt-2 border-t border-slate-100 text-[11px] text-slate-500">Sumber definisi: <a href="https://en.wikipedia.org/wiki/Slang" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">Wikipedia &ndash; Slang</a>.</p>
         </div>
+    </main>
+
+    <!-- HALAMAN: VIDEO SLANG -->
+    <main id="pageVideo" class="hidden max-w-4xl w-full mx-auto px-4 py-6 flex-grow">
+        <div class="text-center mb-6">
+            <h2 class="text-xl md:text-2xl font-bold text-[#1b4332]">Video Slang 🎬</h2>
+            <p class="text-xs md:text-sm text-slate-600 mt-1">Belajar slang lewat video pilihan Slangvengers. Ketuk video untuk memutarnya di sini.</p>
+        </div>
+
+        <!-- Pemutar video -->
+        <div id="videoPlayerWrap" class="hidden mb-6 bg-white rounded-2xl border border-emerald-100 shadow-sm p-3">
+            <div id="videoPlayer"></div>
+            <div class="flex items-center justify-between mt-2 px-1">
+                <p id="videoNowPlaying" class="text-sm font-semibold text-[#1b4332]"></p>
+                <button onclick="stopVideo()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium transition">Tutup video ✕</button>
+            </div>
+        </div>
+
+        <!-- Filter kategori video -->
+        <div id="videoChips" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- Daftar video per kategori -->
+        <div id="videoSections" class="space-y-8"></div>
     </main>
 
     <!-- FOOTER -->
@@ -303,16 +403,6 @@
         <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto custom-scroll">
             <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg font-bold" aria-label="Tutup kuis">✕</button>
             <div id="quizBody"><!-- isi kuis di-render lewat JavaScript --></div>
-        </div>
-    </div>
-
-    <!-- MODAL VIDEO SLANG -->
-    <div id="videoModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
-        <div id="videoBox" class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto custom-scroll">
-            <button onclick="closeVideo()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg font-bold" aria-label="Tutup">✕</button>
-            <h3 class="text-base font-bold text-[#1b4332] mb-3 pr-8">Video Slang 🎬</h3>
-            <div id="videoPlayer" class="hidden mb-4"></div>
-            <div id="videoList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
     </div>
 
@@ -417,6 +507,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             fetchSlangData();
+            renderVideoPage();
         });
 
         // Klik maskot -> muter lompat
@@ -446,18 +537,35 @@
             document.getElementById('categoryMenu').classList.toggle('hidden');
         }
 
-        // Pindah halaman: Kamus Slang <-> Definisi Slang
+        // Pindah halaman: Definisi Slang / Kamus Slang / Video Slang
         function showPage(page) {
-            document.getElementById('pageKamus').classList.toggle('hidden', page !== 'kamus');
-            document.getElementById('pageDefinisi').classList.toggle('hidden', page !== 'definisi');
+            const pages = ['kamus', 'definisi', 'video'];
+            pages.forEach(p => {
+                document.getElementById('page' + p.charAt(0).toUpperCase() + p.slice(1)).classList.toggle('hidden', p !== page);
+            });
+            if (page !== 'video') stopVideo();
             document.getElementById('categoryMenu').classList.add('hidden');
             const on = ['bg-[#2d6a4f]', 'text-white'], off = ['text-slate-700', 'hover:bg-emerald-50'];
-            ['kamus', 'definisi'].forEach(p => {
+            pages.forEach(p => {
                 const b = document.getElementById('nav-' + p);
                 b.classList.remove(...on, ...off);
                 b.classList.add(...(p === page ? on : off));
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Dari halaman Definisi: buka Kamus Slang dengan kategori yang dipilih
+        function goToCategory(name) {
+            const cats = [...new Set(allSlangs.map(i => (i.Category || i.category || i.Kategori || i.kategori || 'General').trim()))];
+            const low = name.toLowerCase();
+            const match = cats.find(c => c.toLowerCase() === low)
+                || cats.find(c => c.toLowerCase().startsWith(low))
+                || cats.find(c => c.toLowerCase().includes(low))
+                || name;
+            showPage('kamus');
+            document.getElementById('searchInput').value = '';
+            filterByCategory(match);
+            document.getElementById('categorySelect').value = match;
         }
 
         // Tutup menu kalau klik di luar area menu
@@ -471,7 +579,7 @@
 
         // Tutup modal dengan tombol Esc
         window.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') { closeModal(); closeDevModal(); closeQuiz(); closeVideo(); }
+            if (e.key === 'Escape') { closeModal(); closeDevModal(); closeQuiz(); }
         });
 
         async function fetchSlangData() {
@@ -493,7 +601,7 @@
             const sel = document.getElementById('categorySelect');
             const cats = [...new Set(data.map(i => (i.Category || i.category || i.Kategori || i.kategori || 'General').trim()))];
             sel.innerHTML = '<option value="Semua">Semua Kategori</option>' +
-                cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+                cats.map(c => `<option value="esc(c)">{esc(c)}</option>`).join('');
             sel.value = currentCategory;
         }
 
@@ -607,61 +715,98 @@
         }
 
         /* =====================================================
-           FITUR VIDEO SLANG
-           Daftar video YouTube pilihan Slangvengers. Ganti 'title' dengan judul asli video kalau mau.
+           FITUR VIDEO SLANG (halaman sendiri)
+           Ganti 'title' dengan judul asli video kalau mau.
            Format link bebas: youtube.com/watch?v=..., youtu.be/..., atau shorts/...
            ===================================================== */
-        const VIDEOS = [
-            { title: 'Video Slang 1', url: 'https://youtu.be/JSFMZo4mRIo' },
-            { title: 'Video Slang 2', url: 'https://youtu.be/xvf23ZCPgFQ' },
-            { title: 'Video Slang 3', url: 'https://youtu.be/jdNGn57MPrY' },
-            { title: 'Video Slang 4', url: 'https://youtu.be/9Z8JqutRWrs' },
-            { title: 'Video Slang 5', url: 'https://youtu.be/T16ExXCzlc0' },
-            { title: 'Video Slang 6', url: 'https://youtu.be/vXgG709NQTU' },
-            { title: 'Video Slang 7', url: 'https://youtu.be/AJdEpN82y0E' },
-            { title: 'Video Slang 8', url: 'https://youtu.be/NS1Q9w-lTzs' },
-            { title: 'Video Slang 9', url: 'https://youtu.be/8HuQo5xKSZI' },
-            { title: 'Video Slang 10', url: 'https://youtu.be/tfQWOAe8Efw' }
+        const VIDEO_GROUPS = [
+            { key: 'australia', label: 'Slang Australia', emoji: '🦘', videos: [
+                { title: 'Slang Australia 1', url: 'https://youtu.be/RJ8ibvD2W6U' },
+                { title: 'Slang Australia 2', url: 'https://youtu.be/qNZIJmEZ91g' },
+                { title: 'Slang Australia 3', url: 'https://youtu.be/yDb_WsAt_Z0' },
+                { title: 'Slang Australia 4', url: 'https://youtu.be/NS1Q9w-lTzs' },
+                { title: 'Slang Australia 5', url: 'https://youtu.be/Ei7230KxvCg' }
+            ] },
+            { key: 'usa', label: 'Slang USA', emoji: '🗽', videos: [
+                { title: 'Slang USA 1', url: 'https://youtu.be/vXgG709NQTU' },
+                { title: 'Slang USA 2', url: 'https://youtu.be/ciM0UBHJEvs' },
+                { title: 'Slang USA 3', url: 'https://youtu.be/L_z6YgILIG8' },
+                { title: 'Slang USA 4', url: 'https://youtu.be/vXNE_Dqqrfk' },
+                { title: 'Slang USA 5', url: 'https://youtu.be/d7d_9aBfY_c' }
+            ] },
+            { key: 'british', label: 'Slang British', emoji: '💂', videos: [
+                { title: 'Slang British 1', url: 'https://youtu.be/EHTrpojyPt4' },
+                { title: 'Slang British 2', url: 'https://youtu.be/UwHO9Fqnd40' },
+                { title: 'Slang British 3', url: 'https://youtu.be/U5IZ_YsID58' },
+                { title: 'Slang British 4', url: 'https://youtu.be/Lpd2qmvT1UM' },
+                { title: 'Slang British 5', url: 'https://youtu.be/jdNGn57MPrY' },
+                { title: 'Slang British 6', url: 'https://youtu.be/IIYod9AGCpk' },
+                { title: 'Slang British 7', url: 'https://youtu.be/WycE-UoOnkc' }
+            ] },
+            { key: 'movie', label: 'Slang Example in Movie', emoji: '🎥', videos: [
+                { title: 'Slang Example in Movie 1', url: 'https://youtu.be/V-AxFmgzUuo' },
+                { title: 'Slang Example in Movie 2', url: 'https://youtu.be/KJS77wXttpI' },
+                { title: 'Slang Example in Movie 3', url: 'https://youtu.be/ZgG-msAYJm8' },
+                { title: 'Slang Example in Movie 4', url: 'https://youtu.be/xr_tQntDIfw' },
+                { title: 'Slang Example in Movie 5', url: 'https://youtu.be/87TnuD5rXzA' }
+            ] }
         ];
+        let currentVideoGroup = 'all';
 
         function ytId(url) {
             const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
             return m ? m[1] : '';
         }
 
-        function openVideo() {
-            document.getElementById('categoryMenu').classList.add('hidden');
-            const list = document.getElementById('videoList');
-            list.innerHTML = VIDEOS.map((v, i) => `
-                <button onclick="playVideo(${i})" class="text-left bg-white border border-emerald-100 hover:border-[#52b788] hover:shadow-md rounded-xl overflow-hidden transition">
-                    <div class="relative">
-                        <img src="https://img.youtube.com/vi/${ytId(v.url)}/mqdefault.jpg" alt="" class="w-full aspect-video object-cover">
-                        <span class="absolute inset-0 flex items-center justify-center text-3xl text-white drop-shadow">▶</span>
-                    </div>
-                    <p class="p-2.5 text-xs font-semibold text-[#1b4332]">${esc(v.title)}</p>
-                </button>`).join('');
-            const m = document.getElementById('videoModal');
-            m.classList.remove('hidden'); m.classList.add('flex');
+        function renderVideoPage() {
+            const chips = document.getElementById('videoChips');
+            const items = [{ key: 'all', label: 'Semua Video', emoji: '🎬' }, ...VIDEO_GROUPS];
+            chips.innerHTML = items.map(g => `
+                <button onclick="filterVideos('${g.key}')" class="text-xs font-semibold px-3.5 py-2 rounded-full border transition currentVideoGroup===g.key?'bg-[#2d6a4f]text-whiteborder-[#2d6a4f]':'bg-whitetext-[#1b4332]border-[#52b788]/40hover:bg-emerald-50'">{g.emoji} ${esc(g.label)}</button>`).join('');
+
+            const sections = document.getElementById('videoSections');
+            sections.innerHTML = VIDEO_GROUPS
+                .map((g, gi) => ({ g, gi }))
+                .filter(({ g }) => currentVideoGroup === 'all' || currentVideoGroup === g.key)
+                .map(({ g, gi }) => `
+                    <section>
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <h3 class="text-sm font-bold text-[#1b4332]">${g.emoji} ${esc(g.label)}</h3>
+                            <span class="text-xs text-slate-500">${g.videos.length} video</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${g.videos.map((v, vi) => `
+                                <button onclick="playVideo(${gi}, ${vi})" class="text-left bg-white border border-emerald-100 hover:border-[#52b788] hover:shadow-md rounded-2xl overflow-hidden transition group">
+                                    <div class="relative">
+                                        <img src="https://img.youtube.com/vi/${ytId(v.url)}/mqdefault.jpg" alt="" loading="lazy" class="w-full aspect-video object-cover">
+                                        <span class="absolute inset-0 flex items-center justify-center text-3xl text-white drop-shadow group-hover:scale-110 transition">▶</span>
+                                    </div>
+                                    <p class="p-3 text-xs font-semibold text-[#1b4332]">${esc(v.title)}</p>
+                                </button>`).join('')}
+                        </div>
+                    </section>`).join('');
         }
 
-        function playVideo(i) {
-            const v = VIDEOS[i];
-            const p = document.getElementById('videoPlayer');
-            p.innerHTML = `
+        function filterVideos(key) {
+            currentVideoGroup = key;
+            renderVideoPage();
+        }
+
+        function playVideo(gi, vi) {
+            const v = VIDEO_GROUPS[gi].videos[vi];
+            document.getElementById('videoPlayer').innerHTML = `
                 <div class="aspect-video w-full rounded-xl overflow-hidden bg-black">
                     <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}?autoplay=1&rel=0"
                         title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-                </div>
-                <p class="mt-2 text-sm font-semibold text-[#1b4332]">${esc(v.title)}</p>`;
-            p.classList.remove('hidden');
-            document.getElementById('videoBox').scrollTo({ top: 0, behavior: 'smooth' });
+                </div>`;
+            document.getElementById('videoNowPlaying').innerText = v.title;
+            document.getElementById('videoPlayerWrap').classList.remove('hidden');
+            document.getElementById('videoPlayerWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        function closeVideo() {
-            const m = document.getElementById('videoModal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-            const p = document.getElementById('videoPlayer');
-            p.innerHTML = ''; p.classList.add('hidden'); // menghentikan video saat ditutup
+        function stopVideo() {
+            document.getElementById('videoPlayer').innerHTML = ''; // menghentikan video
+            document.getElementById('videoPlayerWrap').classList.add('hidden');
         }
 
         /* =====================================================
@@ -795,12 +940,12 @@
                     </div>
 
                     <p class="text-xs font-medium text-slate-500">${esc(q.prompt)}</p>
-                    <div class="mt-2 mb-4 bg-[#d8f3dc] rounded-2xl p-4 text-center ${q.bigSmall ? 'text-sm font-medium italic' : 'text-2xl font-bold'} text-[#1b4332]">${esc(q.big)}</div>
+                    <div class="mt-2 mb-4 bg-[#d8f3dc] rounded-2xl p-4 text-center q.bigSmall?'text-smfont-mediumitalic':'text-2xlfont-bold'text-[#1b4332]">{esc(q.big)}</div>
                     ${q.hint ? `<p class="text-[11px] text-slate-400 -mt-2 mb-3 text-center">💡 ${esc(q.hint)}</p>` : ''}
 
                     <div id="quizOptions" class="grid grid-cols-1 gap-2">
                         ${q.options.map((opt, i) => `
-                            <button data-i="${i}" onclick="answerQuiz(${i})" class="quiz-opt text-left text-xs sm:text-sm border-2 border-emerald-100 hover:border-[#52b788] hover:bg-emerald-50 rounded-xl px-3 py-2.5 transition flex items-start space-x-2">
+                            <button data-i="i"onclick="answerQuiz({i})" class="quiz-opt text-left text-xs sm:text-sm border-2 border-emerald-100 hover:border-[#52b788] hover:bg-emerald-50 rounded-xl px-3 py-2.5 transition flex items-start space-x-2">
                                 <span class="font-bold text-[#2d6a4f] shrink-0">${letters[i]}.</span>
                                 <span>${esc(opt)}</span>
                             </button>`).join('')}
@@ -890,7 +1035,7 @@
                     <h3 class="text-lg font-bold text-[#1b4332] mt-2">${title}</h3>
                     <p class="text-xs text-slate-600 mt-1">${text}</p>
                     <div class="mt-4 grid grid-cols-3 gap-2 text-center">
-                        <div class="bg-[#d8f3dc] rounded-xl py-2"><div class="text-lg font-bold text-[#1b4332]">${quiz.score}/${total}</div><div class="text-[10px] text-slate-500">Skor</div></div>
+                        <div class="bg-[#d8f3dc] rounded-xl py-2"><div class="text-lg font-bold text-[#1b4332]">quiz.score/{total}</div><div class="text-[10px] text-slate-500">Skor</div></div>
                         <div class="bg-[#d8f3dc] rounded-xl py-2"><div class="text-lg font-bold text-[#1b4332]">${pct}%</div><div class="text-[10px] text-slate-500">Akurasi</div></div>
                         <div class="bg-[#d8f3dc] rounded-xl py-2"><div class="text-lg font-bold text-[#1b4332]">🔥 ${quiz.bestStreak}</div><div class="text-[10px] text-slate-500">Streak terbaik</div></div>
                     </div>
@@ -904,3 +1049,4 @@
     </script>
 </body>
 </html>
+
