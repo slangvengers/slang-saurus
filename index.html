@@ -192,6 +192,7 @@
         <div class="text-center mb-6">
             <h2 class="text-xl md:text-2xl font-bold text-[#1b4332]">Slang Dictionary</h2>
             <p class="text-xs md:text-sm text-slate-600 mt-1">Your ultimate digital companion for modern English expressions.</p>
+            <button onclick="showPage('definisi')" class="mt-2 text-[11px] text-[#2d6a4f] underline hover:text-[#1b4332]">🎯 Lihat tujuan belajar &amp; sumber arti kata</button>
         </div>
 
         <!-- SEARCH + FILTER KATEGORI -->
@@ -234,6 +235,18 @@
             <h2 class="text-xl md:text-2xl font-bold text-[#1b4332]">Definisi Slang 💬</h2>
             <p class="text-xs md:text-sm text-slate-600 mt-1">Kenalan dulu sama slang sebelum menyelam ke kamus!</p>
         </div>
+        <div class="mb-4 bg-[#d8f3dc] border border-[#52b788]/40 rounded-2xl p-5 text-sm text-[#1b4332] leading-relaxed">
+            <h3 class="font-bold">🎯 Tujuan Belajar</h3>
+            <p class="mt-1 text-xs text-slate-600">Setelah memakai Slang Saurus, kamu diharapkan mampu:</p>
+            <ol class="list-decimal pl-5 mt-2 space-y-1 text-slate-700">
+                <li>Menjelaskan pengertian slang dan membedakannya dari bahasa formal.</li>
+                <li>Memahami arti dan contoh penggunaan slang bahasa Inggris dari berbagai kategori, seperti Gen Z, singkatan (acronyms), serta slang US, UK, dan Australia.</li>
+                <li>Menentukan kapan slang tepat dipakai dan kapan harus dihindari, berdasarkan situasi dan lawan bicara.</li>
+                <li>Mengenali slang dalam konteks nyata lewat video dan menguji pemahaman lewat kuis.</li>
+                <li>Mengenali slang berlabel <strong>Rude</strong> agar tidak salah pakai.</li>
+            </ol>
+        </div>
+
         <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-5 space-y-3 text-sm text-slate-700 leading-relaxed">
             <h3 class="font-bold text-[#1b4332]">Apa itu slang?</h3>
             <p>Slang adalah ragam bahasa tidak baku atau bahasa gaul yang lahir dari kreativitas kelompok sosial tertentu, seperti anak muda, komunitas hobi, atau warganet. Berbeda dengan bahasa sehari-hari yang sifatnya umum, slang sering kali mengambil kata yang sudah ada lalu memberinya makna baru, memelesetkan bunyinya, atau menciptakan singkatan dan istilah baru yang awalnya hanya dipahami oleh kelompok tersebut. Contohnya mudah kita temui setiap hari, mulai dari baper dan garing hingga istilah serapan seperti ghosting atau FOMO. Sifatnya pun sangat dinamis: sebuah kata slang bisa mendadak viral hari ini, lalu terdengar ketinggalan zaman beberapa tahun kemudian.</p>
@@ -332,6 +345,16 @@
 
             <h3 class="font-bold text-[#1b4332] pt-3">Apa arti label "Rude"?</h3>
             <p>Label merah <span class="bg-[#e63946] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Rude</span> menandai <strong>slang kasar atau sensitif</strong> yang sebaiknya <strong>tidak dipakai sembarangan</strong>.</p>
+
+            <h3 class="font-bold text-[#1b4332] pt-3">Sumber Arti Kata</h3>
+            <p>Arti dan contoh slang di kamus ini disusun dengan merujuk pada kamus bahasa Inggris yang kredibel dan telah diterbitkan:</p>
+            <ul class="list-disc pl-5 space-y-1">
+                <li><a href="https://dictionary.cambridge.org/" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">Cambridge Dictionary</a></li>
+                <li><a href="https://www.oxfordlearnersdictionaries.com/" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">Oxford Learner's Dictionaries</a></li>
+                <li><a href="https://www.merriam-webster.com/" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">Merriam-Webster</a></li>
+                <li><a href="https://www.dictionary.com/" class="text-[#2d6a4f] underline hover:text-[#1b4332]" target="_blank" rel="noopener">Dictionary.com</a></li>
+            </ul>
+            <p class="text-xs text-slate-500">Catatan: slang berubah dengan cepat dan maknanya bisa berbeda menurut konteks, daerah, dan kelompok penggunanya. Jika sebuah kata punya sumber khusus, sumbernya ditampilkan di jendela detail kata (bagian "Sumber Arti"). Untuk memastikan arti terbaru, cek kembali ke kamus rujukan di atas.</p>
         </div>
     </main>
 
@@ -388,6 +411,10 @@
                 <div>
                     <span class="font-semibold text-xs text-slate-400 uppercase tracking-wider block">Contoh Penggunaan</span>
                     <p id="modalExample" class="mt-0.5 italic text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100"></p>
+                </div>
+                <div id="modalSourceBox">
+                    <span class="font-semibold text-xs text-slate-400 uppercase tracking-wider block">Sumber Arti</span>
+                    <p id="modalSource" class="mt-0.5 text-xs text-slate-600 break-words"></p>
                 </div>
                 <div id="modalRudeWarningBox" class="hidden"></div>
             </div>
@@ -600,8 +627,15 @@
         function generateCategoryDropdown(data) {
             const sel = document.getElementById('categorySelect');
             const cats = [...new Set(data.map(i => (i.Category || i.category || i.Kategori || i.kategori || 'General').trim()))];
-            sel.innerHTML = '<option value="Semua">Semua Kategori</option>' +
-                cats.map(c => `<option value="esc(c)">{esc(c)}</option>`).join('');
+            sel.innerHTML = '';
+            const addOption = (value, label) => {
+                const o = document.createElement('option');
+                o.value = value;
+                o.textContent = label;
+                sel.appendChild(o);
+            };
+            addOption('Semua', 'Semua Kategori');
+            cats.forEach(c => addOption(c, c));
             sel.value = currentCategory;
         }
 
@@ -651,12 +685,13 @@
                 const category = item.Category || item.category || item.Kategori || item.kategori || 'General';
                 const example = item['Example Sentence'] || item.example || item.Contoh || item.contoh || 'Tidak ada contoh.';
 
+                const source = (item.Source || item.source || item.Sumber || item.sumber || '').trim();
                 const rudeStatus = (item.Rude || item.rude || item.Status || item.status || '').toLowerCase().trim();
                 const isRude = (rudeStatus === 'rude' || rudeStatus === 'yes' || rudeStatus === 'true');
 
                 const card = document.createElement('div');
                 card.className = "bg-white p-5 rounded-2xl shadow-sm border border-emerald-100 hover:shadow-md transition relative flex flex-col justify-between cursor-pointer group overflow-hidden";
-                card.onclick = () => openModal(word, meaning, category, example, isRude);
+                card.onclick = () => openModal(word, meaning, category, example, isRude, source);
 
                 const rudeBadgeHTML = isRude ? `<div class="absolute top-0 right-0 bg-[#e63946] text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl shadow-xs">Rude</div>` : '';
 
@@ -677,11 +712,31 @@
             });
         }
 
-        function openModal(word, meaning, category, example, isRude) {
+        function openModal(word, meaning, category, example, isRude, source) {
             document.getElementById('modalWord').innerText = word;
             document.getElementById('modalMeaning').innerText = meaning;
             document.getElementById('modalCategory').innerText = category;
             document.getElementById('modalExample').innerText = `"${example}"`;
+
+            // Sumber arti: dari kolom "Source"/"Sumber" di sheet (kalau ada), kalau tidak ada arahkan ke daftar rujukan
+            const srcEl = document.getElementById('modalSource');
+            srcEl.textContent = '';
+            if (source && /^https?:\/\//i.test(source)) {
+                const a = document.createElement('a');
+                a.href = source; a.target = '_blank'; a.rel = 'noopener';
+                a.className = 'text-[#2d6a4f] underline';
+                a.textContent = source;
+                srcEl.appendChild(a);
+            } else if (source) {
+                srcEl.textContent = source;
+            } else {
+                srcEl.appendChild(document.createTextNode('Merujuk pada kamus rujukan kami. '));
+                const b = document.createElement('button');
+                b.className = 'text-[#2d6a4f] underline';
+                b.textContent = 'Lihat daftar sumber';
+                b.onclick = () => { closeModal(); showPage('definisi'); };
+                srcEl.appendChild(b);
+            }
 
             const badgeContainer = document.getElementById('modalRudeBadge');
             const warningBox = document.getElementById('modalRudeWarningBox');
@@ -762,7 +817,7 @@
             const chips = document.getElementById('videoChips');
             const items = [{ key: 'all', label: 'Semua Video', emoji: '🎬' }, ...VIDEO_GROUPS];
             chips.innerHTML = items.map(g => `
-                <button onclick="filterVideos('${g.key}')" class="text-xs font-semibold px-3.5 py-2 rounded-full border transition currentVideoGroup===g.key?'bg-[#2d6a4f]text-whiteborder-[#2d6a4f]':'bg-whitetext-[#1b4332]border-[#52b788]/40hover:bg-emerald-50'">{g.emoji} ${esc(g.label)}</button>`).join('');
+                <button onclick="filterVideos('${g.key}')" class="text-xs font-semibold px-3.5 py-2 rounded-full border transition ${currentVideoGroup === g.key ? 'bg-[#2d6a4f] text-white border-[#2d6a4f]' : 'bg-white text-[#1b4332] border-[#52b788]/40 hover:bg-emerald-50'}">${g.emoji} ${esc(g.label)}</button>`).join('');
 
             const sections = document.getElementById('videoSections');
             sections.innerHTML = VIDEO_GROUPS
@@ -940,12 +995,12 @@
                     </div>
 
                     <p class="text-xs font-medium text-slate-500">${esc(q.prompt)}</p>
-                    <div class="mt-2 mb-4 bg-[#d8f3dc] rounded-2xl p-4 text-center q.bigSmall?'text-smfont-mediumitalic':'text-2xlfont-bold'text-[#1b4332]">{esc(q.big)}</div>
+                    <div class="mt-2 mb-4 bg-[#d8f3dc] rounded-2xl p-4 text-center ${q.bigSmall ? 'text-sm font-medium italic' : 'text-2xl font-bold'} text-[#1b4332]">${esc(q.big)}</div>
                     ${q.hint ? `<p class="text-[11px] text-slate-400 -mt-2 mb-3 text-center">💡 ${esc(q.hint)}</p>` : ''}
 
                     <div id="quizOptions" class="grid grid-cols-1 gap-2">
                         ${q.options.map((opt, i) => `
-                            <button data-i="i"onclick="answerQuiz({i})" class="quiz-opt text-left text-xs sm:text-sm border-2 border-emerald-100 hover:border-[#52b788] hover:bg-emerald-50 rounded-xl px-3 py-2.5 transition flex items-start space-x-2">
+                            <button data-i="${i}" onclick="answerQuiz(${i})" class="quiz-opt text-left text-xs sm:text-sm border-2 border-emerald-100 hover:border-[#52b788] hover:bg-emerald-50 rounded-xl px-3 py-2.5 transition flex items-start space-x-2">
                                 <span class="font-bold text-[#2d6a4f] shrink-0">${letters[i]}.</span>
                                 <span>${esc(opt)}</span>
                             </button>`).join('')}
@@ -1035,7 +1090,7 @@
                     <h3 class="text-lg font-bold text-[#1b4332] mt-2">${title}</h3>
                     <p class="text-xs text-slate-600 mt-1">${text}</p>
                     <div class="mt-4 grid grid-cols-3 gap-2 text-center">
-                        <div class="bg-[#d8f3dc] rounded-xl py-2"><div class="text-lg font-bold text-[#1b4332]">quiz.score/{total}</div><div class="text-[10px] text-slate-500">Skor</div></div>
+                        <div class="bg-[#d8f3dc] rounded-xl py-2"><div class="text-lg font-bold text-[#1b4332]">${quiz.score}/${total}</div><div class="text-[10px] text-slate-500">Skor</div></div>
                         <div class="bg-[#d8f3dc] rounded-xl py-2"><div class="text-lg font-bold text-[#1b4332]">${pct}%</div><div class="text-[10px] text-slate-500">Akurasi</div></div>
                         <div class="bg-[#d8f3dc] rounded-xl py-2"><div class="text-lg font-bold text-[#1b4332]">🔥 ${quiz.bestStreak}</div><div class="text-[10px] text-slate-500">Streak terbaik</div></div>
                     </div>
@@ -1049,4 +1104,3 @@
     </script>
 </body>
 </html>
-
